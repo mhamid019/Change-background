@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dyanamic background</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #455045;
+            font-family: system-ui, sans-serif;
+        }
+        h1 {color: #ffe; text-align: center; background: #2b2135; padding: 1rem;}
+
+
+        .btns {
+            display: flex;
+            justify-content: center;
+        }
+
+        .btns button {
+            width: 160px;
+            padding: 8px 16px;
+            border: none;
+            outline: none;
+            margin: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgb(58, 56, 56);
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1>Dynamic Background Colors</h1>
+    <div class="btns">
+        <button id="start">Change background</button>
+        <button id="stop">Stop changing</button>
+    </div>
+
+
+    <script>
+
+        const changeBg = function () {
+            const hexColor = "01234567809ABCDEF";
+            let color = "#";
+
+            for(let i = 0; i < 6; i++) {
+                color += hexColor[Math.floor(Math.random() * 16)];
+            }
+
+            return color;
+        };
+
+
+        let setIntervalId;
+
+        const startBgChange = function () {
+            if(!setIntervalId) {
+                setIntervalId = setInterval(changeColor, 1000);
+            }
+
+            function changeColor() {
+                document.querySelector("body").style.background = changeBg();
+            }       
+        };
+        
+        const stoptBgChange = function () {
+            clearInterval(setIntervalId);
+            setIntervalId = null;
+        };
+
+        document.querySelector("#start").addEventListener("click", startBgChange);
+
+        document.querySelector("#stop").addEventListener("click", stoptBgChange);
+
+        // console.log(changeBg());
+        
+
+    </script>
+    
+</body>
+</html>
